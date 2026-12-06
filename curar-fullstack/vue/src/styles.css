@@ -1,0 +1,61 @@
+/* Mismos colores y tipografía que Curar (React) para que los clientes se reconozcan como un solo sistema. */
+:root {
+  --navy: #000B33; --slate: #4F5B65; --sky: #D3E3FD; --brand: #3BA8F8; --line: #E4EAF5;
+  --rojo: #B42318; --verde: #067647; --ambar: #8A5A00;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--navy);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(180deg, #F3F7FF 0, #fff 320px); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1 { font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 4px 0 16px; }
+h2 { font-size: 1rem; margin: 0; }
+.sub { color: var(--slate); font-size: .9rem; margin: 4px 0; }
+.eyebrow { color: var(--brand); font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin: 24px 0 0; }
+
+.cab { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+.cab-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.3rem; }
+.cruz { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--navy); color: #fff; font-size: 1.1rem; }
+nav { display: flex; gap: 4px; }
+nav button { border: 0; background: none; font: inherit; color: var(--slate); padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+nav button.activa { background: var(--sky); color: var(--navy); font-weight: 600; }
+
+.filtros { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
+label { display: grid; gap: 6px; font-size: .8rem; font-weight: 600; }
+input, select { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 220px; background: #fff; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.btn { font: inherit; font-weight: 600; border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 8px;
+  padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; min-height: 44px; align-items: center; }
+.btn.ghost { background: #fff; color: var(--navy); }
+.btn.rojo { background: var(--rojo); border-color: var(--rojo); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.mas { margin: 20px auto 40px; display: flex; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 12px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.tile-cab { display: flex; gap: 12px; align-items: center; }
+.foto { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+.ini { display: grid; place-items: center; background: var(--sky); font-weight: 700; }
+.horas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.horas li { background: var(--sky); border-radius: 6px; padding: 3px 8px; font-size: .8rem; }
+
+.lista { list-style: none; padding: 0; display: grid; gap: 10px; margin-bottom: 40px; }
+.fila { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; }
+.acc { display: flex; gap: 8px; justify-content: flex-end; min-width: 120px; }
+.estado { justify-self: start; font-size: .8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #F2F4F7; }
+.estado.pendiente { color: var(--ambar); background: #FFF4D6; }
+.estado.confirmada { color: #0B4A8B; background: var(--sky); }
+.estado.atendida { color: var(--verde); background: #E6F4EA; }
+.estado.cancelada { color: var(--rojo); background: #FDE8E8; }
+.err { color: var(--rojo); }
+.ok { color: var(--verde); }
+
+@media (max-width: 640px) {
+  .fila { grid-template-columns: 1fr; }
+  .acc { justify-content: flex-start; }
+  input, select { min-width: 0; width: 100%; }
+  .filtros label { flex: 1 1 100%; }
+}

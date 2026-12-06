@@ -1,0 +1,94 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
+import { Link, useNavigate } from 'react-router';
+import { AuthShell } from '../components/AuthShell';
+import { Campo } from '../components/Campo';
+import { useAuth } from '../context/AuthContext';
+import { ESPECIALIDADES_REGISTRO, registroInicial, registroSchema, type RegistroData, type RegistroInput } from '../model/auth';
+import { mensajeHttp } from '../services/mensajeHttp';
+import { ROLE_MEDICO, ROLE_PACIENTE } from '../types/cita';
+
+export function Registro() {
+  const auth = useAuth();
+  const navigate = useNavigate();
+  // `paso` es estado de la pantalla (qué mitad se ve), no un dato del formulario: por eso sí es useState.
+  const [paso, setPaso] = useState<1 | 2>(1);
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    trigger,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<RegistroInput, unknown, RegistroData>({
+    resolver: zodResolver(registroSchema),
+    defaultValues: registroInicial(),
+    mode: 'onBlur',
+    reValidateMode: 'onChange',
+  });
+
+  // Equivale a `valueChanges` del rol: solo re-renderiza cuando cambia el rol.
+  const rol = useWatch({ control, name: 'rol' });
+
+  /** Paso 1: valida solo el correo antes de mostrar el resto. */
+  async function siguiente(): Promise<void> {
+    if (await trigger('correo')) setPaso(2);
+  }
+
+  async function crear(data: RegistroData): Promise<void> {
+    try {
+      // `data` ya viene transformado: nombre capitalizado, correo en minúsculas, DNI sin espacios.
+      const { confirmar: _confirmar, ...datos } = data;
+      const ok = await auth.registrar(datos);
+      if (ok) void navigate('/verificar');
+      else setError('root.server', { message: 'Ya existe una cuenta con ese DNI.' });
+    } catch (e) {
+      setError('root.server', { message: mensajeHttp(e) });
+    }
+  }
+
+  return (
+    <AuthShell>
+      <form onSubmit={handleSubmit(crear)} noValidate>
+        {paso === 1 ? (
+          <>
+            <h1>Crea una cuenta.</h1>
+            <p style={{ color: 'var(--slate-text)', marginBottom: 14 }}>Vamos a ponerte en marcha.</p>
+            <div role="group" aria-label="Tipo de cuenta" style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+              <button type="button" className={`btn${rol === ROLE_PACIENTE ? '' : ' ghost'}`} aria-pressed={rol === ROLE_PACIENTE} onClick={() => setValue('rol', ROLE_PACIENTE)}>Soy paciente</button>
+              <button type="button" className={`btn${rol === ROLE_MEDICO ? '' : ' ghost'}`} aria-pressed={rol === ROLE_MEDICO} onClick={() => setValue('rol', ROLE_MEDICO)}>Soy médico</button>
+            </div>
+            <Campo label="Correo electrónico" error={errors.correo?.message}>{(a11y) => <input type="email" placeholder="nombre@gmail.com" autoComplete="email" {...a11y} {...register('correo')} />}</Campo>
+            <button className="btn" type="button" onClick={() => void siguiente()} style={{ width: '100%', justifyContent: 'center' }}>Siguiente</button>
+          </>
+        ) : (
+          <>
+            <h1>Completa tus datos</h1>
+            <Campo label="DNI" error={errors.dni?.message}>{(a11y) => <input inputMode="numeric" maxLength={8} {...a11y} {...register('dni')} />}</Campo>
+            <Campo label="Nombres y apellidos" error={errors.nombre?.message}>{(a11y) => <input autoComplete="name" {...a11y} {...register('nombre')} />}</Campo>
+            <Campo label="Celular" error={errors.telefono?.message}>{(a11y) => <input inputMode="numeric" maxLength={9} placeholder="9XXXXXXXX" {...a11y} {...register('telefono')} />}</Campo>
+            {rol === ROLE_MEDICO && (
+              <>
+                <Campo label="Código CMP (colegiatura)" error={errors.cmp?.message}>{(a11y) => <input inputMode="numeric" maxLength={6} {...a11y} {...register('cmp')} />}</Campo>
+                <label>Especialidad
+                  <select {...register('especialidad')}>
+                    {ESPECIALIDADES_REGISTRO.map((e) => <option key={e}>{e}</option>)}
+                  </select>
+                </label>
+              </>
+            )}
+            <Campo label="Contraseña" error={errors.password?.message}>{(a11y) => <input type="password" autoComplete="new-password" {...a11y} {...register('password')} />}</Campo>
+            <Campo label="Repite la contraseña" error={errors.confirmar?.message}>{(a11y) => <input type="password" autoComplete="new-password" {...a11y} {...register('confirmar')} />}</Campo>
+            <button className="btn brand" type="submit" disabled={isSubmitting} style={{ width: '100%', justifyContent: 'center' }}>{isSubmitting ? 'Creando…' : 'Crear cuenta'}</button>
+            <button className="link" type="button" onClick={() => setPaso(1)}>← Cambiar correo</button>
+            <p className="err" role="alert">{errors.root?.['server']?.message}</p>
+          </>
+        )}
+        <p style={{ marginTop: 14, fontSize: 14 }}>¿Ya tienes cuenta? <Link to="/login" className="link">Inicia sesión</Link></p>
+      </form>
+    </AuthShell>
+  );
+}
