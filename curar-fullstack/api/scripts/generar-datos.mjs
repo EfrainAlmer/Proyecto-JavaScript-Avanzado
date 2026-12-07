@@ -36,6 +36,21 @@ const iso = (d) => d.toLocaleDateString('sv-SE');
 const base = JSON.parse(readFileSync(join(DATA, 'base.json'), 'utf8'));
 const sedes = base.sedes;
 
+// ---- Fechas fijas de base.json (citas de Ana, su receta, mensajes, comentarios) se escribieron para el 3 nov 2026.
+// Se desplazan los días que hayan pasado desde entonces: así las "próximas citas" de Ana siguen siendo próximas.
+// base.json no cambia (las pruebas de React lo usan con fechas fijas); solo cambia lo que se escribe en seed/db.
+const REFERENCIA = new Date('2026-11-03T12:00:00');
+const mediodia = new Date(); mediodia.setHours(12, 0, 0, 0);
+const desfase = Math.round((mediodia - REFERENCIA) / 86_400_000);
+const mover = (f, sinDomingo = false) => {
+  const d = new Date(`${f}T12:00:00`);
+  d.setDate(d.getDate() + desfase);
+  if (sinDomingo && d.getDay() === 0) d.setDate(d.getDate() + 1);
+  return iso(d);
+};
+for (const c of base.citas) c.fecha = mover(c.fecha, true);
+for (const k of ['recetas', 'mensajes', 'comentarios']) for (const x of base[k] ?? []) x.fecha = mover(x.fecha);
+
 // ---- Médicos
 const cmpUsados = new Set(base.medicos.map((m) => m.cmp));
 const nuevosMedicos = Array.from({ length: medicosExtra }, (_, i) => {
