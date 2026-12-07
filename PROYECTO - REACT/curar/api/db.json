@@ -35773,6 +35773,28 @@
       "hora": "09:30",
       "estado": "Atendida",
       "motivo": "Fiebre persistente"
+    },
+    {
+      "dniPaciente": "12345678",
+      "paciente": "Ana María Torres",
+      "medicoId": "m1",
+      "seguro": "EsSalud",
+      "fecha": "2026-11-24",
+      "hora": "09:30",
+      "motivo": "GARGANTA",
+      "estado": "Pendiente",
+      "id": "eQ4_2AT3BGg"
+    },
+    {
+      "dniPaciente": "12345678",
+      "paciente": "Ana María Torres",
+      "medicoId": "m1",
+      "seguro": "EsSalud",
+      "fecha": "2026-11-24",
+      "hora": "10:00",
+      "motivo": "GARGANTA",
+      "estado": "Pendiente",
+      "id": "Z6MygRqAvfk"
     }
   ],
   "recetas": [
@@ -35817,5 +35839,6 @@
       "puntaje": 3,
       "fecha": "2026-09-28"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

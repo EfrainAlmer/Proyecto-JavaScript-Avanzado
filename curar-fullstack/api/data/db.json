@@ -1,5 +1,22 @@
 {
-  "reclamos": [],
+  "reclamos": [
+    {
+      "id": "32889a4e",
+      "codigo": "LR-2026-00001",
+      "tipo": "Reclamo",
+      "dni": "12345678",
+      "nombre": "Ana Maria Torres",
+      "correo": "efrainalmerconajera@gmail.com",
+      "telefono": "999999999",
+      "domicilio": "Huaycan",
+      "sede": "Hospital Central",
+      "servicio": "Consulta Externa",
+      "detalle": "Esperé más de dos horas para ser atendida",
+      "pedido": "Mejorar los tiempos de espera",
+      "fecha": "2026-12-06",
+      "estado": "Recibido"
+    }
+  ],
   "informes": [],
   "sedes": [
     {
@@ -35773,6 +35790,17 @@
       "hora": "09:30",
       "estado": "Atendida",
       "motivo": "Fiebre persistente"
+    },
+    {
+      "id": "c072534c0",
+      "dniPaciente": "12345678",
+      "medicoId": "m1",
+      "seguro": "EsSalud",
+      "fecha": "2026-12-08",
+      "hora": "08:00",
+      "estado": "Pendiente",
+      "paciente": "Ana María Torres",
+      "motivo": "GARGANTA"
     }
   ],
   "recetas": [

@@ -12,7 +12,7 @@ interface Peticion {
   readonly promesa: Promise<Receta[]>;
 }
 
-/** Lee la promesa con `use`: mientras no se resuelve, React muestra el fallback del <Suspense> más cercano. */
+
 function ListaRecetas({ promesa }: { readonly promesa: Promise<Receta[]> }) {
   const recetas = use(promesa).toReversed(); // las más recientes primero, sin mutar el arreglo recibido
   if (recetas.length === 0) return <p className="tabla" role="status">Aún no tienes recetas registradas.</p>;
