@@ -13,6 +13,13 @@ export default defineConfig({
       '/api': { target: 'http://127.0.0.1:3001', changeOrigin: true },
     },
   },
+  // Lab 15: npm run build + npm run preview sirve dist/ en 4173 con el MISMO proxy hacia Express.
+  preview: {
+    host: '127.0.0.1',
+    port: 4173,
+    strictPort: true,
+    proxy: { '/api': { target: 'http://127.0.0.1:3001', changeOrigin: true } },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

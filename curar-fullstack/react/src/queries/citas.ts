@@ -35,7 +35,7 @@ export function useHorasOcupadas(medicoId: string, fecha: string) {
   });
 }
 
-/** Tras crear o cambiar una cita se invalida el prefijo ['citas']: se refrescan TODAS las vistas de citas. */
+/** Tras crear o cambiar una cita (con éxito o con error, p. ej. 409) se invalida ['citas']: TODAS las vistas vuelven a leer. */
 function useInvalidarCitas() {
   const cache = useQueryClient();
   return () => cache.invalidateQueries({ queryKey: claves.citas.todas });
@@ -43,14 +43,14 @@ function useInvalidarCitas() {
 
 export function useReservarCita() {
   const invalidar = useInvalidarCitas();
-  return useMutation({ mutationFn: (b: BorradorCita) => curarApi.crear(b), onSuccess: invalidar });
+  return useMutation({ mutationFn: (b: BorradorCita) => curarApi.crear(b), onSettled: invalidar });
 }
 
 export function useCambiarEstadoCita() {
   const invalidar = useInvalidarCitas();
   return useMutation({
     mutationFn: ({ id, estado }: { readonly id: string; readonly estado: EstadoCita }) => curarApi.cambiarEstado(id, estado),
-    onSuccess: invalidar,
+    onSettled: invalidar,
   });
 }
 

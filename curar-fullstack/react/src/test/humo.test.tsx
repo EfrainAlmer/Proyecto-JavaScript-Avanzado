@@ -559,12 +559,12 @@ describe('Prueba de humo: cada página se monta con datos reales de db.json', ()
     }
   });
 
-  it('/reservar: un 409 del servidor muestra el conflicto, conserva lo escrito y no invalida ni relee citas', async () => {
+  it('/reservar: un 409 del servidor muestra el conflicto, conserva lo escrito, relee citas (Lab 15) y no repite el POST', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 10, 16, 8, 0) });
     try {
       const real = fetch;
       const espia = vi.fn((url: string, init?: RequestInit) => {
-        // json-server nunca lo hace: simulamos el servidor real que rechaza una hora ya tomada.
+        // Express responde 409 si la hora ya fue tomada; aquí se simula para no depender del servidor.
         if (String(url).endsWith('/citas') && init?.method === 'POST') return Promise.resolve(new Response('{}', { status: 409 }));
         return real(url, init);
       });
@@ -578,12 +578,12 @@ describe('Prueba de humo: cada página se monta con datos reales de db.json', ()
       expect(await screen.findByText(/conflicto con otro cambio/u)).toBeInTheDocument();
       expect(screen.queryByText('¡Cita confirmada exitosamente!')).not.toBeInTheDocument();
       expect(screen.getByLabelText('Motivo de consulta')).toHaveValue('Control');
-      // Sin éxito no hay invalidación: después del POST rechazado no se vuelve a leer ninguna lista de citas.
+      // Lab 15: tras el error se invalida la lectura (la vista mostraba un saldo viejo), pero el POST no se repite.
       const llamadas = espia.mock.calls;
       const iPost = llamadas.findIndex(([url, init]) => String(url).endsWith('/citas') && init?.method === 'POST');
       expect(iPost).toBeGreaterThan(-1);
       const lecturasTrasPost = llamadas.slice(iPost + 1).filter(([url, init]) => String(url).includes('/citas') && (init?.method ?? 'GET') === 'GET');
-      expect(lecturasTrasPost).toHaveLength(0);
+      expect(lecturasTrasPost.length).toBeGreaterThan(0);
       expect(llamadas.filter(([, init]) => init?.method === 'POST')).toHaveLength(1); // y no se reintenta
     } finally {
       vi.useRealTimers();

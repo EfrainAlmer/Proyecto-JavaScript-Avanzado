@@ -59,7 +59,7 @@ Curar es la migración del proyecto Angular a React 19 + TypeScript. Este docume
 | Bloquear envíos duplicados | ✅ | `mutation.isPending` + `useCandado` (comprobado con red 3G: un solo PATCH) |
 | Cancelar una primera lectura muestra "Sin consulta activa", no un error | ✅ | Supervisión de citas (botones *Actualizar* y *Cancelar consulta*) |
 | Reto semana 15: catálogo y detalle se actualizan tras una mutación, sin recargar | ✅ | Claves coherentes: editar un médico actualiza directorio, perfil y panel |
-| Demostrar el 409 de cupo agotado | ⚠️ | json-server nunca devuelve 409. Una prueba lo simula: se muestra el mensaje, hay un solo POST y no se vuelve a leer ninguna lista. Límite documentado en el README |
+| Demostrar el 409 de cupo agotado | ✅ | En esta copia lo produce Express (`POST /api/citas`, prueba de concurrencia en `api/test`). En React se muestra el mensaje, hay un solo POST y, como pide el Lab 15, la mutación invalida las citas también al fallar (`onSettled`) |
 
 ## Fuera de las guías: revisión de diseño
 
