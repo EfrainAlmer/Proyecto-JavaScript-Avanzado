@@ -1,0 +1,50 @@
+/* Mismos colores y tipografía que Curar (React) y el cliente Vue. */
+:root {
+  --navy: #000B33; --slate: #4F5B65; --sky: #D3E3FD; --brand: #3BA8F8; --line: #E4EAF5;
+  --rojo: #B42318; --verde: #067647;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--navy);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(180deg, #F3F7FF 0, #fff 320px); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1 { font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 4px 0 16px; }
+h2 { font-size: 1.05rem; margin: 0; }
+a { color: inherit; }
+.sub { color: var(--slate); font-size: .9rem; margin: 4px 0; }
+.eyebrow { color: var(--brand); font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin: 24px 0 0; }
+.err { color: var(--rojo); }
+
+.cab { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+.cab-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.cruz { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--navy); color: #fff; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--slate); padding: 10px 14px; border-radius: 8px; }
+nav a:hover { background: var(--sky); color: var(--navy); }
+
+.btn { font: inherit; font-weight: 600; border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 8px;
+  padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; min-height: 44px; }
+.btn.ghost { background: #fff; color: var(--navy); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.chips { display: flex; gap: 6px; margin: 0; }
+.chips span { background: var(--sky); border-radius: 6px; padding: 3px 8px; font-size: .8rem; font-weight: 600; }
+
+.detalle { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; max-width: 640px; margin-bottom: 40px; }
+.volver { color: var(--slate); font-size: .9rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 16px 0 24px; }
+dt { font-weight: 600; } dd { margin: 0; }
+
+.form { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 14px; max-width: 760px; margin-bottom: 40px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+label { display: grid; gap: 6px; font-size: .8rem; font-weight: 600; }
+input, select, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 16px; align-items: center; }
+legend { font-size: .8rem; font-weight: 600; float: left; margin-right: 8px; }
+.radio { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: .95rem; }
+.radio input { width: auto; }
+.recibo { background: #E6F4EA; border: 1px solid #B7E1C3; border-radius: 16px; padding: 24px; max-width: 640px; display: grid; gap: 8px; justify-items: start; }

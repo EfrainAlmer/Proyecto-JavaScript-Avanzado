@@ -74,7 +74,7 @@ onMounted(async () => {
     <p v-if="errorLectura" role="alert" class="err">{{ errorLectura }}</p>
     <p v-if="cargando" role="status">Consultando a Express…</p>
     <template v-else-if="!errorLectura">
-      <p class="sub">{{ citas.length }} citas · {{ activas }} se pueden cancelar.</p>
+      <p class="sub">{{ citas.length }} {{ citas.length === 1 ? 'cita' : 'citas' }} · {{ activas }} {{ activas === 1 ? 'se puede' : 'se pueden' }} cancelar.</p>
       <ul class="lista">
         <CitaFila v-for="c in citas" :key="c.id" :cita="c" :medico="nombres.get(c.medicoId)"
           :ocupado="guardando !== ''" @cancelar="cancelar" />

@@ -149,7 +149,7 @@ export function createStore({ archivo, guardar = true }) {
         codigo: `LR-${new Date().getFullYear()}-${String(lista.length + 1).padStart(5, '0')}`,
         tipo: datos.tipo, dni: datos.dni,
         ...Object.fromEntries(obligatorios.map((k) => [k, datos[k].trim()])),
-        fecha: new Date().toISOString(), estado: 'Recibido',
+        fecha: new Date().toLocaleDateString('sv-SE'), estado: 'Recibido',   // AAAA-MM-DD, como Curar React
       };
       lista.push(reclamo);
       persistir();

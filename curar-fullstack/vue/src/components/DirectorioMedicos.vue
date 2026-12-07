@@ -63,7 +63,7 @@ onMounted(cargar);
     <p v-if="cargando" role="status">Consultando a Express…</p>
     <p v-else-if="error" role="alert" class="err">{{ error }}</p>
     <template v-else>
-      <p class="sub">{{ filtrados.length }} médicos{{ especialidad ? ` de ${especialidad}` : '' }}. Se muestran {{ visibles.length }}.</p>
+      <p class="sub">{{ filtrados.length }} {{ filtrados.length === 1 ? 'médico' : 'médicos' }}{{ especialidad ? ` de ${especialidad}` : '' }}. Se muestran {{ visibles.length }}.</p>
       <p v-if="filtrados.length === 0">Sin resultados.</p>
       <div class="tiles">
         <MedicoCard v-for="m in visibles" :key="m.id" :medico="m" />

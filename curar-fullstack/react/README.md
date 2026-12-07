@@ -4,7 +4,7 @@ Migración del proyecto Angular `curar` (reserva de citas EsSalud/SIS con roles 
 
 Requisito por requisito de cada laboratorio: [INTEGRACION.md](INTEGRACION.md).
 
-> **Esta es la copia del proyecto integrada con Express (Labs 16 y 17).** El original, con json-server, queda intacto en la raíz del repositorio. Aquí el backend es `../api` (Express, puerto 3001). Visión general y puesta en marcha de los cuatro proyectos: [../README.md](../README.md).
+> **Esta es la copia del proyecto integrada con Express (Labs 16 y 17).** El original, con json-server, queda intacto en `PROYECTO - REACT/`. Aquí el backend es `../api` (Express, puerto 3001). Visión general y puesta en marcha de los cuatro proyectos: [../README.md](../README.md).
 
 ## Puesta en marcha
 

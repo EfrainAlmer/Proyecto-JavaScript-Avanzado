@@ -1,6 +1,6 @@
 # Curar · Fullstack (Labs 16 y 17)
 
-Copia del proyecto Curar integrada con **Express**. El proyecto original (React + json-server) queda intacto en la raíz del repositorio.
+Copia del proyecto Curar integrada con **Express**. El proyecto original (React + json-server) queda intacto en `PROYECTO - REACT/`.
 
 Un único backend Express y tres clientes que lo consumen por HTTP con JSON:
 
@@ -15,7 +15,7 @@ Next ────────── Server Component / Route Handler (BFF) ┘
 | `api/` | Express 5: middleware, rutas, reglas de negocio (`store`) y datos en `data/db.json` | 3001 |
 | `react/` | Copia de Curar (React 19), ahora contra Express | 5173 |
 | `vue/` | Cliente Vue 3 + Vite (directorio de médicos y mis citas) | 5174 |
-| `next/` | Cliente Next.js *(paso 3)* | 3000 |
+| `next/` | Cliente Next.js 16 · App Router (sedes y libro de reclamaciones) | 3000 |
 
 ## Puesta en marcha
 
@@ -35,6 +35,11 @@ npm run dev                   # http://127.0.0.1:5173
 cd vue
 npm install
 npm run dev                   # http://127.0.0.1:5174
+
+# Terminal 4 · Next
+cd next
+npm install
+npm run dev                   # http://127.0.0.1:3000
 ```
 
 > **`npm run reset` con Express encendido no basta.** Express lee `db.json` al arrancar y trabaja en memoria; en la siguiente escritura volvería a guardar lo anterior. Orden correcto: detener Express (Ctrl+C) → `npm run reset` → `npm run dev`.
@@ -87,6 +92,27 @@ Misma organización que el Lab 16: `http.mjs` (Fetch + tiempo límite + contrato
 **Demostrar el 409 de Jhon:** abrir Mis citas en **dos pestañas**, cancelar una cita en la primera y luego la misma en la segunda (que tiene datos viejos): Express responde 409 y la lista se corrige. Es la misma prueba «reserva desde Vue desactualizado» del Lab 16.
 
 **Historia encadenada:** la cita que Angelo reserva en React (paciente 12345678) aparece en Mis citas de Vue y es la que Jhon cancela; en el directorio de Omar, «Reservar en Curar» abre la reserva de React con ese médico.
+
+### Cliente Next (`next/`)
+
+Misma organización que el Lab 16. Dos formas de llegar a Express:
+
+- **Lectura en el servidor de Next** (Server Component): `page.jsx` llama a Express antes de enviar la página. El HTML ya trae las sedes (compruébalo con *Ver código fuente*). Sin CORS: es servidor a servidor.
+- **Escritura desde el navegador por el BFF**: el formulario (`'use client'`) hace POST a `/api/reclamos` **de Next** (mismo origen); el Route Handler lo reenvía a Express y conserva el código (201 / 422). Si Express está apagado responde 502, nunca un falso «registrado».
+
+| Paso del flujo de Efrain | Archivo | Línea |
+| --- | --- | --- |
+| Lista de sedes en el servidor (`force-dynamic`, `await listarSedes`) | `app/page.jsx` | 7, 13 |
+| Detalle `/sedes/[id]` (`await params`, 404 → `notFound()`) | `app/sedes/[id]/page.jsx` | 10, 15 |
+| El servidor lee las sedes y entrega el formulario de cliente | `app/reclamos/page.jsx` | 10, 14, 24 |
+| Formulario de cliente (`'use client'`, `useState`, `useRef` como candado) | `app/reclamos/FormReclamo.jsx` | 1, 11–15 |
+| Envío del reclamo | `app/reclamos/FormReclamo.jsx` → `lib/http.mjs` | 19, 29 → 42 |
+| Route Handler (BFF) que reenvía a Express | `app/api/reclamos/route.js` | 5, 7, 15 |
+| Express: ruta y regla (código, fecha y estado los pone el servidor) | `api/src/routes.mjs` · `api/src/store.mjs` | 36 · 139 |
+
+`npm test` en `next/` (4 pruebas) ejecuta el Route Handler y la capa HTTP contra el Express real; necesita `npm install` en `api/`. Opcional: `cp .env.example .env.local` si Express no está en `127.0.0.1:3001`.
+
+**Historia encadenada:** el reclamo registrado en Next aparece en el Curar de React, en Administración → pestaña «Libro de Reclamaciones» (admin `11112222`).
 
 ### Qué cambió en la copia de React
 
