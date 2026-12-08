@@ -1,5 +1,5 @@
 'use client';
-// FLUJO DE EFRAIN (escritura) · componente de CLIENTE (React en el navegador):
+
 //   navegador → POST /api/reclamos (Route Handler de Next, mismo origen) → Express POST /api/reclamos
 //   vuelta: 201 con el código del reclamo, o 422 con el mensaje de Express.
 import { useRef, useState } from 'react';
